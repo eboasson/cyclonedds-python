@@ -268,7 +268,9 @@ int main(int argc, char **argv)
         dds_typeinfo_t * const type_info = type_info_void;
 
         dds_topic_descriptor_t *generated_desc;
-        if (dds_create_topic_descriptor(DDS_FIND_SCOPE_LOCAL_DOMAIN, participant, type_info, DDS_SECS(0), &generated_desc))
+        rc = dds_create_topic_descriptor(DDS_FIND_SCOPE_LOCAL_DOMAIN, participant, type_info, DDS_SECS(0), &generated_desc);
+        DDS_XTypes_TypeInformation_free(type_info_void, DDS_FREE_ALL);
+        if (rc != DDS_RETCODE_OK)
         {
             printf("failed to create topic descriptor");
             fflush(stdout);
